@@ -1,6 +1,7 @@
 const dotenv = require('dotenv');
 const express = require("express");
 const sequelize = require('./config/orm');
+const dealRoutes = require('./routes/dealRoutes')
 const app= express();
 app.use(express.json());
 
@@ -15,6 +16,8 @@ catch(error){
     console.log("erroroccured due to :",error);
 }
 }
+
+app.use('/api',dealRoutes);
 
 
 

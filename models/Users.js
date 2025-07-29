@@ -17,13 +17,11 @@ const User = sequelize.define('User',{
     },
     email:{
         type:DataTypes.STRING,
-        allowNull:false,
-        field:"email"
+        allowNull:false      
     },
     password:{
         type:DataTypes.TEXT,
-        allowNull:false,
-        field:"password"
+        allowNull:false      
     }
 },{
     tableName:'users',
