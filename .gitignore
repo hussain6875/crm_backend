@@ -1,0 +1,34 @@
+# Node modules
+node_modules/
+
+# Environment variables
+.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Optional: compiled build folders
+dist/
+build/
+
+# IDE/editor config
+.vscode/
+.idea/
+
+# Coverage reports
+coverage/
+
+# Sequelize migration logs (if any)
+*.sqlite
+
+# Temporary files
+*.tmp
+*.swp
