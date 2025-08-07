@@ -1,5 +1,6 @@
-import { Sequelize,DataTypes,Model } from "sequelize";
-import sequelize from "../config/orm";
+const{Sequelize,DataTypes,Model }=require( "sequelize");
+const sequelize = require('../config/orm.js');
+
 
 //mapping userDetails table
 const userDetails=sequelize.define(
