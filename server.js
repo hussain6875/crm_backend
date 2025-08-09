@@ -1,9 +1,9 @@
 const dotenv = require("dotenv");
-
 const express = require("express");
 const sequelize = require("./config/orm");
 const dealRoutes = require("./routes/dealRoutes");
-const cors = require('cors');
+const userRoutes = require("./routes/userRoutes");
+const cors = require("cors");
 const app = express();
 app.use(express.json());
 app.use(cors()); // <- ENABLES CORS FOR ALL ORIGINS
@@ -19,11 +19,14 @@ async function DBConnect() {
   }
 }
 
-app.use(cors({
-     origin: 'http://localhost:3000', // Only allow frontend origin
-  credentials: true
-}))
+app.use(
+  cors({
+    origin: "http://localhost:3000", // Only allow frontend origin
+    credentials: true,
+  })
+);
 app.use("/api", dealRoutes);
+app.use("/api",userRoutes);
 
 app.listen(PORT, () => {
   console.log("Listening on PORT:", PORT);
