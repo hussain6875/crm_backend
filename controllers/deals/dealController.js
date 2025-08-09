@@ -1,5 +1,5 @@
-const Deal = require("../models/Deals");
-const User = require("../models/User");
+const Deal = require("../../models/Deals");
+const User = require("../../models/User");
 
 //define associations
 Deal.belongsTo(User, {

@@ -1,8 +1,8 @@
 const dotenv = require("dotenv");
 const express = require("express");
 const sequelize = require("./config/orm");
-const dealRoutes = require("./routes/dealRoutes");
-const userRoutes = require("./routes/userRoutes");
+const dealRoutes = require("./routes/deals/dealRoutes");
+const userRoutes = require("./routes/deals/userRoutes");
 const cors = require("cors");
 const app = express();
 app.use(express.json());

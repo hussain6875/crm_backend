@@ -4,7 +4,7 @@ const {
   getDeals,
   getDealByID,
   createDeal,
-} = require("../controllers/dealController");
+} = require("../../controllers/deals/dealController");
 
 router.get("/deals", getDeals);
 router.get("/deals/:id", getDealByID);
