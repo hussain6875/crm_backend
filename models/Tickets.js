@@ -36,7 +36,7 @@ const Ticket = sequelize.define(
     },
     created_date: {
       type: DataTypes.DATE,
-      defaultValue: Date.now(),
+      defaultValue: DataTypes.NOW,
     },
     owner: {
       type: DataTypes.STRING,
