@@ -1,12 +1,9 @@
 const express = require("express");
 const router = express.Router();
-const {
-  getDeals,
-  getDealByID,
-  createDeal,
-} = require("../../controllers/deals/dealController");
+const dealController = require("../../controllers/deals/dealController");
 
-router.get("/deals", getDeals);
-router.get("/deals/:id", getDealByID);
-router.post("/deals", createDeal);
+router.get("/",dealController.getDeals);
+router.get("/:id",dealController.getDealByID);
+router.post("/",dealController.createDeal);
+router.put("/:id",dealController.updateDeal);
 module.exports = router;

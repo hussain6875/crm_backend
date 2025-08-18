@@ -1,5 +1,7 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/orm.js");
+const User = require('./User.js');
+
 
 const Deal = sequelize.define(
   "Deal",
@@ -62,5 +64,8 @@ const Deal = sequelize.define(
     timestamps: false,
   }
 );
+Deal.belongsTo(User, { foreignKey: 'dealOwner', as: 'owner' });
+// User.hasMany(Deal, { foreignKey: 'dealOwner', as: 'deals' });
+ 
 
 module.exports = Deal;

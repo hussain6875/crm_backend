@@ -1,4 +1,4 @@
-const User = require("../models/User");
+const User = require("../../models/User");
 // GET /api/users - Fetch all users
 const getUsers = async (req, res) => {
   try {

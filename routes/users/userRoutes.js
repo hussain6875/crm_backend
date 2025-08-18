@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const {
     getUsers
-} = require('../../controllers/userController');
+} = require('../../controllers/users/userController');
 
-router.get('/users',getUsers);
+router.get('/',getUsers);
 module.exports = router;
