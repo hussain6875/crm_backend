@@ -16,7 +16,7 @@ const getTicketById = async (req, res, next) => {
     if (ticket) {
       res.status(200).json(ticket);
     } else {
-      res.status(400).json({ success: false, message: "Invalid Ticket." });
+      res.status(404).json({ success: false, message: "Invalid Ticket." });
     }
   } catch (error) {
     next(error);
