@@ -1,3 +1,4 @@
+const { Sequelize } = require("sequelize");
 const Call = require("../models/Calls");
 const Email = require("../models/Emails");
 const Meeting = require("../models/Meetings");
@@ -7,13 +8,30 @@ const {
   setAllActivities,
   newAddingActivity,
 } = require("../services/activityService");
+const User = require("../models/Users");
 
 const getAllActivities = async (module, id) => {
   try {
     const moduleType = `${module}_id`;
     const callTable = await Call.findAll({
-      attributes: ["id", "outcome", "call_time", "note", moduleType],
+      attributes: [
+        "id",
+        "outcome",
+        "call_time",
+        "note",
+        "createdAt",
+        moduleType,
+        [Sequelize.col("connectedUser.username"), "connected"],
+      ],
       where: { [moduleType]: id },
+      include: [
+        {
+          model: User,
+          as: "connectedUser",
+          attributes: [],
+        },
+      ],
+      raw: true,
     });
     const emailTable = await Email.findAll({
       attributes: [
@@ -24,6 +42,7 @@ const getAllActivities = async (module, id) => {
         "bcc_recipients",
         "subject",
         "body_text",
+        "createdAt",
         moduleType,
       ],
       where: { [moduleType]: id },
@@ -32,17 +51,19 @@ const getAllActivities = async (module, id) => {
       attributes: [
         "id",
         "title",
+        "start_date",
         "start_time",
         "end_time",
         "location",
         "note",
         "meeting_attendees",
+        "createdAt",
         moduleType,
       ],
       where: { [moduleType]: id },
     });
     const noteTable = await Note.findAll({
-      attributes: ["id", "content", moduleType],
+      attributes: ["id", "content", "createdAt", moduleType],
       where: { [moduleType]: id },
     });
     const taskTable = await Task.findAll({
@@ -54,6 +75,7 @@ const getAllActivities = async (module, id) => {
         "task_type",
         "note",
         "assigned",
+        "createdAt",
         moduleType,
       ],
       where: { [moduleType]: id },

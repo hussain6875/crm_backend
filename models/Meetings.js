@@ -14,6 +14,7 @@ const Meeting = sequelize.define("Meeting", {
     unique: true,
   },
   title: DataTypes.STRING,
+  start_date: DataTypes.STRING,
   start_time: DataTypes.STRING,
   end_time: DataTypes.STRING,
   location: DataTypes.STRING,

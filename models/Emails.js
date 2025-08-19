@@ -15,7 +15,6 @@ const Email = sequelize.define("Email", {
   },
   sender_id: {
     type: DataTypes.STRING,
-    allowNull: false,
   },
   recipients: {
     type: DataTypes.STRING,

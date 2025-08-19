@@ -4,6 +4,7 @@ const Deal = require("./Deals");
 const Lead = require("./Leads");
 const Company = require("./Companies");
 const Ticket = require("./tickets");
+const User = require("./Users");
 
 const Call = sequelize.define("Call", {
   id: {
@@ -13,12 +14,20 @@ const Call = sequelize.define("Call", {
     autoIncrement: true,
     primaryKey: true,
   },
+  connected_id: {
+    type: DataTypes.INTEGER,
+    allowNull: true,
+    references: {
+      model: User,
+      key: "user_id",
+    },
+  },
   outcome: {
     type: DataTypes.ENUM("Answered", "Missed"),
     allowNull: false,
   },
   call_time: {
-    type: DataTypes.TIME,
+    type: DataTypes.STRING,
     allowNull: false,
   },
   note: {
@@ -57,6 +66,15 @@ const Call = sequelize.define("Call", {
       key: "id",
     },
   },
+});
+
+Call.belongsTo(User, {
+  foreignKey: "connected_id",
+  as: "connectedUser",
+});
+User.hasMany(Call, {
+  foreignKey: "connected_id",
+  as: "calls",
 });
 
 module.exports = Call;
