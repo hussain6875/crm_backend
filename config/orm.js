@@ -1,6 +1,5 @@
 const { Sequelize } = require("sequelize");
-require("dotenv").config();
-
+require("dotenv").config({ path: "./config/config.env" });
 const sequelize = new Sequelize(
   process.env.DB_NAME || "crmdb",
   process.env.DB_USER || "crmdb_user",

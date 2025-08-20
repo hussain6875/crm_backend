@@ -1,12 +1,21 @@
 const dotenv = require("dotenv");
+dotenv.config({ path: "./config/config.env" });
+
 const express = require("express");
 const sequelize = require("./config/orm");
 const dealRoutes = require("./routes/deals/dealRoutes");
 const userRoutes = require("./routes/users/userRoutes");
+const ticketRoutes = require("./routes/ticketRoutes");
+const errorHandler = require("./middleware/errorHandler");
+const activityRoutes = require("./routes/activitiesRoutes");
 const cors = require("cors");
 const app = express();
 app.use(express.json());
-const PORT = 8080;
+
+app.use(express.json());
+app.use(cors());
+
+const PORT = process.env.PORT || 8080;
 async function DBConnect() {
   try {
     await sequelize.authenticate().then(() => {
@@ -14,8 +23,10 @@ async function DBConnect() {
     });
   } catch (error) {
     console.log("error occured due to :", error);
-  }
+    
 }
+}
+
 app.use(
   cors({
     origin: "http://localhost:3000", // Only allow frontend origin
@@ -24,6 +35,16 @@ app.use(
 );
 app.use("/api/deals", dealRoutes);
 app.use("/api/users",userRoutes);
+app.use("/tickets", ticketRoutes);
+app.use("/activities", activityRoutes);
+
+app.use((req, res, next) => {
+  const error = new Error("Route Not Found");
+  error.status = 404;
+  next(error);
+});
+
+app.use(errorHandler);
 
 app.listen(PORT, () => {
   console.log("Listening on PORT:", PORT);
