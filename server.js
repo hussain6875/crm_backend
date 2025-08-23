@@ -16,15 +16,17 @@ app.use(express.json());
 app.use(cors());
 
 const PORT = process.env.PORT || 8080;
+
 async function DBConnect() {
   try {
-    await sequelize.authenticate().then(() => {
-      console.log("Database is connected succesfully");
-    });
+    await sequelize.authenticate();
+    console.log("Database is connected succesfully");
+    // Sync all models: create tables if they do not exist
+    await sequelize.sync({ alter: false }); // set to true if you want to auto-update columns
+    console.log("All models were synchronized successfully.");
   } catch (error) {
     console.log("error occured due to :", error);
-    
-}
+  }
 }
 
 app.use(

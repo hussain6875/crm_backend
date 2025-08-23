@@ -1,5 +1,5 @@
 const Deal = require('../../models/Deals');
-const User = require('../../models/User');
+const User = require('../../models/Users');
 
    const createDeal =  async (deal)=>{
         return await Deal.create(deal);
