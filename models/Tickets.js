@@ -47,7 +47,7 @@ const Ticket = sequelize.define(
       allowNull: true,
       references: {
         model: Deal,
-        key: "id",
+        key: "deal_id",
       },
     },
   },

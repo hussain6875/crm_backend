@@ -1,6 +1,6 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/orm.js");
-const User = require('./User.js');
+const User = require('./Users.js');
 
 
 const Deal = sequelize.define(

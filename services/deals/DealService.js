@@ -27,7 +27,7 @@ const DealRepository = require('../../repositories/deals/DealRepository');
 
     try {
       const deal = await DealRepository.findById(dealId);
-      if (!deal) {
+     if (!deal) {
         throw new Error('Deal not found');
       }
 
