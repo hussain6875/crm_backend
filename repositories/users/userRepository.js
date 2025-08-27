@@ -16,10 +16,18 @@ const createUser = async (userData) => {
 
     return await User.create(userData);
 };
+const updatePasswordByEmail = async (email, hashedPassword) => {
+    return await User.update(
+        { password: hashedPassword },
+        { where: { email } }
+    );
+};
+
 
 module.exports = {
     findAll,
     findById,
     findByEmail,
-    createUser
+    createUser,
+    updatePasswordByEmail
 };

@@ -1,5 +1,5 @@
 const userService = require("../../services/users/userService");
-const { authenticateUser, createJwtToken } = require("../../services/authService");
+const { authenticateUser, createJwtToken,isValidEmail} = require("../../services/authService");
 // GET /api/users - Fetch all users
 const getUsers = async (req, res) => {
   try {
@@ -20,7 +20,7 @@ const getUserById = async (req, res) => {
     res.status(500).json({ message: "Error fetching user" });
   }
 };
-// POST /api/users - Create user
+// POST /api/users/register - Create user
 const createUser = async (req, res) => {
   try {
     const user = await userService.createUser(req.body);
@@ -50,4 +50,23 @@ const loginUser = async (req, res) => {
   }
 };
 
-module.exports = { getUsers, getUserById, createUser, loginUser };
+
+// POST /api/users/forgot-password - For getting the password for an existing customer
+const resetPassword=async(req,res)=>{
+  const{email,newPassword} = req.body;
+  if (!email|| !newPassword) {
+    return res.status(400).json({ message: "Email and password is required" });
+  }
+   try {
+    const user = await isValidEmail(email);
+    if (!user) {
+      return res.status(401).json({ message: "Invalid email.." });
+    }
+    // Update exisiting pasword with a new one...
+    const updatedUser = await userService.updatePassword(email,newPassword);
+  } catch (err) {
+    res.status(500).json({ message: "Error while resetting the password." });
+  }
+
+}
+module.exports = { getUsers, getUserById, createUser, loginUser ,resetPassword};

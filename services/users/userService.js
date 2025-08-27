@@ -22,9 +22,17 @@ const createUser = async (userData) => {
     return await userRepository.createUser(userData);
 };
 
+const updatePassword = async (email, newPassword) => {
+    // Hash the new password before saving
+    const hashedPassword = hashPassword(newPassword);
+    // Update the user's password in the database
+    return await userRepository.updatePasswordByEmail(email, hashedPassword);
+};
+
 module.exports = {
     getAllUsers,
     getUserById,
     getUserByEmail,
-    createUser
+    createUser,
+    updatePassword
 };
