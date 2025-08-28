@@ -6,8 +6,7 @@ const jwt = require('jsonwebtoken');
 
 async function authenticateUser(email, password) {
     // Find user by email
-    const user = await User.findOne({ where: { email } });
-    console.log(user);
+    const user = await User.findOne({ where: { email } });   
     if (!user) return null;
     // Compare hashed password
     const isMatch = await bcrypt.compare(password, user.password);
@@ -15,6 +14,13 @@ async function authenticateUser(email, password) {
     return user;
 }
 
+async function isValidEmail(email){
+     // Find user by email
+    const user = await User.findOne({ where: { email } });   
+    if (!user) return null;
+    return user;
+
+}
 
 function hashPassword(password) {
     const salt = bcrypt.genSaltSync(10);
@@ -36,4 +42,4 @@ function verifyJwtToken(token) {
     }
 }
 
-module.exports = { authenticateUser, hashPassword, createJwtToken, verifyJwtToken };
+module.exports = { authenticateUser, hashPassword, createJwtToken, verifyJwtToken,isValidEmail };
