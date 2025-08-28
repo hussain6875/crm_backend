@@ -26,7 +26,11 @@ const getTicketById = async (id) => {
 };
 
 const createNewTicket = async (data) => {
-  return await Ticket.create(data);
+  try {
+    return await Ticket.create(data);
+  } catch (error) {
+    return error;
+  }
 };
 
 const editTicket = async (data, id) => {
