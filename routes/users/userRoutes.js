@@ -5,7 +5,8 @@ const {
     getUserById,
     createUser,
     loginUser,
-    resetPassword
+    resetPassword,
+    validateEmail
 } = require('../../controllers/users/userController');
 const { jwtHandler} = require('../../middleware/jwtHandler');
 
@@ -16,5 +17,6 @@ router.get('/:id', jwtHandler, getUserById);//jwt handler for token verification
 router.post('/register', createUser); // Not protected
 router.post('/login', loginUser); // Not protected
 router.post('/reset-password',resetPassword);//Not protected
+router.post('/validate-email',validateEmail);//NOt protected
 
 module.exports = router;
