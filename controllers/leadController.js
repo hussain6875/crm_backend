@@ -1,4 +1,4 @@
-const leadRepository = require('../repository/leadRepo');
+const leadRepository = require('../repositories/leadRepo');
 
 exports.createLead = async (req, res) => {
   try {

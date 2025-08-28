@@ -1,4 +1,4 @@
-const Lead = require("../models/lead")
+const Lead = require("../models/Leads")
 
 const createLead = async (data) => {
   return await Lead.create(data);
