@@ -12,6 +12,11 @@ const User = require("../models/Users");
 
 const getAllActivities = async (module, id) => {
   try {
+    // Validate module parameter
+    if (!module || module === 'undefined') {
+      throw new Error('Module parameter is required and cannot be undefined');
+    }
+    
     const moduleType = `${module}_id`;
     const callTable = await Call.findAll({
       attributes: [
@@ -95,15 +100,19 @@ const getAllActivities = async (module, id) => {
 
 const createNewActivity = async (module, id, activity, values) => {
   try {
+  
     const models = { Call, Email, Meeting, Note, Task };
     function capitalize(str) {
       if (!str) return "";
       return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
     }
+     // Singularize if needed
+    activity = activity.endsWith('s') ? activity.slice(0, -1) : activity;
+   
     activity = capitalize(activity);
     const newValue = newAddingActivity(values, module, id);
     const Model = models[activity];
-    const result = await Model.create(newValue);
+      const result = await Model.create(newValue);
     return activity;
   } catch (error) {
     throw error;

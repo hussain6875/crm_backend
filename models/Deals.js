@@ -1,6 +1,6 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/orm.js");
-const User = require('./User.js');
+const User = require('./Users.js');
 
 
 const Deal = sequelize.define(
@@ -55,7 +55,7 @@ const Deal = sequelize.define(
       allowNull: true,
       references: {
         model: "leads",
-        key: "lead_id",
+        key: "id",
       },
     },
   },

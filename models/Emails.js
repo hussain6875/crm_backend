@@ -37,7 +37,7 @@ const Email = sequelize.define("Email", {
     allowNull: true,
     references: {
       model: Company,
-      key: "id",
+      key: "company_id",
     },
   },
   deal_id: {

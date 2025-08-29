@@ -13,7 +13,7 @@ const getAllActivities = async (req, res, next) => {
 const createNewActivity = async (req, res, next) => {
   try {
     const { module, id } = req.params;
-    const { activity } = req.query;
+    const { activity } = req.query;   
     const values = req.body;
     const result = await activityRepo.createNewActivity(
       module,
