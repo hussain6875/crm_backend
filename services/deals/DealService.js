@@ -62,9 +62,17 @@ const DealRepository = require('../../repositories/deals/DealRepository');
     }
 
     // Validate stage
-    const validStages = ['Lead', 'Qualified', 'Proposal', 'Negotiation', 'Closed Won', 'Closed Lost'];
+    const validStages = [
+      'appointment Scheduled',
+      'Contract Sent',
+      'Closed Won',
+      'Closed Lost ',
+      'Decision Maker Bought In',
+      'Presentation Scheduled',
+      'Qualified to Buy'
+    ];
     if (!validStages.includes(dealData.stage)) {
-      throw new Error(`Invalid stage.`);
+      throw new Error(`Invalid stage. Must be one of: ${validStages.join(', ')}`);
     }
 
     // Validate priority
@@ -121,7 +129,15 @@ const DealRepository = require('../../repositories/deals/DealRepository');
     }
 
     if (updateData.stage) {
-      const validStages = ['Lead', 'Qualified', 'Proposal', 'Negotiation', 'Closed Won', 'Closed Lost'];
+      const validStages = [
+        'appointment Scheduled',
+        'Contract Sent',
+        'Closed Won',
+        'Closed Lost ',
+        'Decision Maker Bought In',
+        'Presentation Scheduled',
+        'Qualified to Buy'
+      ];
       if (!validStages.includes(updateData.stage)) {
         throw new Error(`Invalid stage. Must be one of: ${validStages.join(', ')}`);
       }
@@ -142,8 +158,12 @@ const DealRepository = require('../../repositories/deals/DealRepository');
     if (updateData.closeDate !== undefined) cleanUpdateData.closeDate = updateData.closeDate;
     if (updateData.priority) cleanUpdateData.priority = updateData.priority;
     if (updateData.dealOwner) cleanUpdateData.dealOwner = updateData.dealOwner;
-    if (updateData.companyId !== undefined) cleanUpdateData.companyId = updateData.companyId;
-    if (updateData.leadId !== undefined) cleanUpdateData.leadId = updateData.leadId;
+    if (updateData.companyId !== undefined) {
+      cleanUpdateData.companyId = updateData.companyId === '' ? null : updateData.companyId;
+    }
+    if (updateData.leadId !== undefined) {
+      cleanUpdateData.leadId = updateData.leadId === '' ? null : updateData.leadId;
+    }
 
     try {
       const updatedDeal = await DealRepository.updateDeal(dealId, cleanUpdateData);
