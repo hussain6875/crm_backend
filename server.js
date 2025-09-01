@@ -9,8 +9,8 @@ const ticketRoutes = require("./routes/ticketRoutes");
 const errorHandler = require("./middleware/errorHandler");
 const activityRoutes = require("./routes/activitiesRoutes");
 const cors = require("cors");
+const fileRoutes = require("./routes/fileRoutes");
 const app = express();
-app.use(express.json());
 
 app.use(express.json());
 
@@ -28,6 +28,7 @@ async function DBConnect() {
   }
 }
 
+app.use("/uploads", express.static("uploads"));
 app.use(
   cors({
     origin: "http://localhost:3000", // Only allow frontend origin
@@ -38,6 +39,7 @@ app.use("/api/deals", dealRoutes);
 app.use("/api/users",userRoutes);
 app.use("/tickets", ticketRoutes);
 app.use("/activities", activityRoutes);
+app.use("/files", fileRoutes);
 
 app.use((req, res, next) => {
   const error = new Error("Route Not Found");

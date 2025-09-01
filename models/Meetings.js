@@ -33,7 +33,7 @@ const Meeting = sequelize.define("Meeting", {
     allowNull: true,
     references: {
       model: Company,
-      key: "id",
+      key: "company_id",
     },
   },
   deal_id: {
