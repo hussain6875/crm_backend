@@ -55,7 +55,7 @@ const Deal = sequelize.define(
       allowNull: true,
       references: {
         model: "leads",
-        key: "lead_id",
+        key: "id",
       },
     },
   },
