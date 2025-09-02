@@ -4,6 +4,7 @@ const {
   createJwtToken,
   isValidEmail,
 } = require("../../services/authService");
+const {sendResetEmail}=require('../../services/emailService');
 // GET /api/users - Fetch all users
 const getUsers = async (req, res) => {
   try {
@@ -90,7 +91,7 @@ const resetPassword = async (req, res) => {
 };
 //validating email in forget password 
 const validateEmail = async (req, res) => {
-  const { email } = req.body;
+  const { email ,resetLink} = req.body;
   if (!email) {
     return res.status(400).json({ message: "Email is required" });
   }
@@ -99,7 +100,9 @@ const validateEmail = async (req, res) => {
     if (!user) {
       return res.status(401).json({ message: "Invalid email.." });
     } else {
-      return res.status(200).json({ exists: true });
+      sendResetEmail(email,resetLink);
+      console.log("email has been sent");
+      return res.status(200).json({ message: "Existing user with a valid email Id" });
     }
   } catch (err) {
     res.status(500).json({ message: "Error while validating the email." });

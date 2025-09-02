@@ -16,7 +16,8 @@ async function authenticateUser(email, password) {
 
 async function isValidEmail(email){
      // Find user by email
-    const user = await User.findOne({ where: { email } });   
+    const user = await User.findOne({ where: { email } }); 
+      console.log(user);
     if (!user) return null;
     return user;
 
