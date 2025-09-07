@@ -47,7 +47,7 @@ const Call = sequelize.define("Call", {
     allowNull: true,
     references: {
       model: Company,
-      key: "id",
+      key: "company_id",
     },
   },
   deal_id: {

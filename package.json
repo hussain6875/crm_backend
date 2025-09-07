@@ -1,6 +1,7 @@
 {
   "name": "crm-live-project-4-backend",
   "version": "1.0.0",
+  "type": "commonjs",
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -22,6 +23,8 @@
     "jsonwebtoken": "^9.0.2",
     "moment": "^2.30.1",
     "nodemailer": "^7.0.6",
+    "multer": "^2.0.2",
+    "nanoid": "^5.1.5",
     "pg": "^8.16.3",
     "sequelize": "^6.37.7"
   },

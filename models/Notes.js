@@ -26,7 +26,7 @@ const Note = sequelize.define("Note", {
     allowNull: true,
     references: {
       model: Company,
-      key: "id",
+      key: "company_id",
     },
   },
   deal_id: {

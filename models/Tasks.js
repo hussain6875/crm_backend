@@ -38,7 +38,7 @@ const Task = sequelize.define("Task", {
     allowNull: true,
     references: {
       model: Company,
-      key: "id",
+      key: "company_id",
     },
   },
   deal_id: {

@@ -1,6 +1,4 @@
 const dotenv = require("dotenv");
-dotenv.config({ path: "./config/config.env" });
-
 const express = require("express");
 const sequelize = require("./config/orm");
 const dealRoutes = require("./routes/deals/dealRoutes");
@@ -8,9 +6,10 @@ const userRoutes = require("./routes/users/userRoutes");
 const ticketRoutes = require("./routes/ticketRoutes");
 const errorHandler = require("./middleware/errorHandler");
 const activityRoutes = require("./routes/activitiesRoutes");
+const leadRoutes = require('./routes/leadRoutes');
 const cors = require("cors");
+const fileRoutes = require("./routes/fileRoutes");
 const app = express();
-app.use(express.json());
 
 
 const PORT = process.env.PORT || 8080;
@@ -27,6 +26,7 @@ async function DBConnect() {
   }
 }
 
+app.use("/uploads", express.static("uploads"));
 app.use(
   cors({
     origin: "http://localhost:3000", // Only allow frontend origin
@@ -37,6 +37,8 @@ app.use("/api/deals", dealRoutes);
 app.use("/api/users",userRoutes);
 app.use("/tickets", ticketRoutes);
 app.use("/activities", activityRoutes);
+app.use('/api/leads', leadRoutes);
+app.use("/files", fileRoutes);
 
 app.use((req, res, next) => {
   const error = new Error("Route Not Found");
