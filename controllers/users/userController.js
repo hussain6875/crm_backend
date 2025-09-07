@@ -85,13 +85,14 @@ const resetPassword = async (req, res) => {
     }
     // Update exisiting pasword with a new one...
     const updatedUser = await userService.updatePassword(email, newPassword);
+    res.status(200).json({message:"Password is updated"});
   } catch (err) {
     res.status(500).json({ message: "Error while resetting the password." });
   }
 };
 //validating email in forget password 
 const validateEmail = async (req, res) => {
-  const { email ,resetLink} = req.body;
+  const { email } = req.body.email;
   if (!email) {
     return res.status(400).json({ message: "Email is required" });
   }
@@ -100,6 +101,7 @@ const validateEmail = async (req, res) => {
     if (!user) {
       return res.status(401).json({ message: "Invalid email.." });
     } else {
+      const resetLink = `http://localhost:3000/reset-password?email=${email}`;
       sendResetEmail(email,resetLink);
       console.log("email has been sent");
       return res.status(200).json({ message: "Existing user with a valid email Id" });

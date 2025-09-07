@@ -17,6 +17,6 @@ router.get('/:id', jwtHandler, getUserById);//jwt handler for token verification
 router.post('/register', createUser); // Not protected
 router.post('/login', loginUser); // Not protected
 router.post('/reset-password',resetPassword);//Not protected
-router.post('/validate-email',validateEmail);//NOt protected
+router.post('/forgot-password',validateEmail);//NOt protected
 
 module.exports = router;

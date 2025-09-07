@@ -7,6 +7,7 @@ const DealRepository = require('../../repositories/deals/DealRepository');
    const getAllDeals=async ()=> {
     try {
       const deals = await DealRepository.findAll();
+      console.log(deals.owner);
       return {
         success: true,
         data: deals,
