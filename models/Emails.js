@@ -2,7 +2,7 @@ const { DataTypes } = require("sequelize");
 const sequelize = require("../config/orm");
 const Deal = require("./Deals");
 const Lead = require("./Leads");
-const Ticket = require("./tickets");
+const Ticket = require("./Tickets");
 const Company = require("./Companies");
 
 const Email = sequelize.define("Email", {
@@ -29,7 +29,7 @@ const Email = sequelize.define("Email", {
     allowNull: true,
     references: {
       model: Lead,
-      key: "id",
+      key: "lead_id",
     },
   },
   company_id: {
@@ -37,7 +37,7 @@ const Email = sequelize.define("Email", {
     allowNull: true,
     references: {
       model: Company,
-      key: "company_id",
+      key: "id",
     },
   },
   deal_id: {

@@ -1,7 +1,7 @@
 const Company = require("../models/Companies");
 const Deal = require("../models/Deals");
 const Lead = require("../models/Leads");
-const Ticket = require("../models/tickets");
+const Ticket = require("../models/Tickets");
 
 const models = {
   company: Company,

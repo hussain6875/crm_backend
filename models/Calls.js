@@ -3,7 +3,7 @@ const sequelize = require("../config/orm");
 const Deal = require("./Deals");
 const Lead = require("./Leads");
 const Company = require("./Companies");
-const Ticket = require("./tickets");
+const Ticket = require("./Tickets");
 const User = require("./Users");
 
 const Call = sequelize.define("Call", {

@@ -64,14 +64,13 @@ const DealRepository = require('../../repositories/deals/DealRepository');
 
     // Validate stage
     const validStages = [
-      'appointment Scheduled',
-      'Contract Sent',
+      'Contact',
+      'Qualified Lead',
       'Closed Won',
       'Closed Lost ',
-      'Decision Maker Bought In',
-      'Presentation Scheduled',
-      'Qualified to Buy'
-    ];
+      'Proposal Sent',
+      'Negotiation'
+         ];
     if (!validStages.includes(dealData.stage)) {
       throw new Error(`Invalid stage. Must be one of: ${validStages.join(', ')}`);
     }

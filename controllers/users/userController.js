@@ -110,6 +110,29 @@ const validateEmail = async (req, res) => {
     res.status(500).json({ message: "Error while validating the email." });
   }
 };
+
+// GET /api/users/profile - Fetch current user's profile
+const getProfile = async (req, res) => {
+  try {
+    console.log("from user controller getProfile method");
+    // The JWT middleware should have set req.user
+    const userId = req.user.userId;
+    console.log("userId set by jwthandler",userId);
+    if (!userId) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+    // Use userService to fetch user profile
+    const userProfile = await userService.getUserById(userId);
+    console.log("userProfile return by fetching token",userProfile);
+    if (!userProfile) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    res.status(200).json({ user: userProfile });
+  } catch (err) {
+    res.status(500).json({ message: "Error fetching profile" });
+  }
+};
+
 module.exports = {
   getUsers,
   getUserById,
@@ -117,4 +140,5 @@ module.exports = {
   loginUser,
   resetPassword,
   validateEmail,
+  getProfile,
 };

@@ -11,6 +11,7 @@ const setAllActivities = (calls, emails, meetings, notes, tasks) => {
 
 const newAddingActivity = (data, module, id) => {
   const moduleType = `${module}_id`;
+  console.log(`moduleType:${module}_id,id:${id}`)
   return {
     ...data,
     [moduleType]: id,

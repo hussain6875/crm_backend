@@ -2,7 +2,7 @@ const { DataTypes } = require("sequelize");
 const sequelize = require("../config/orm");
 const Deal = require("./Deals");
 const Lead = require("./Leads");
-const Ticket = require("./tickets");
+const Ticket = require("./Tickets");
 const Company = require("./Companies");
 
 const Meeting = sequelize.define("Meeting", {

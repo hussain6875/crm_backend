@@ -1,4 +1,4 @@
-const Ticket = require("../models/tickets");
+const Ticket = require("../models/Tickets");
 const {
   alignAllTickets,
   alignSingleTicket,
