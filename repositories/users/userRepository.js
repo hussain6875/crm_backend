@@ -3,7 +3,9 @@ const UserDetails = require('../../models/UserDetails');
 const sequelize = require('../../config/orm');
 
 const findAll = async () => {
-    return await User.findAll();
+    return await User.findAll({
+          attributes: ["userId", "userName", "email"],
+    });
 };
 
 const findById = async (id) => {

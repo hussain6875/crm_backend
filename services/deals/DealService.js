@@ -66,13 +66,14 @@ const DealRepository = require('../../repositories/deals/DealRepository');
       'appointment Scheduled',
       'Contract Sent',
       'Closed Won',
+      'Nagotiation',
       'Closed Lost ',
       'Decision Maker Bought In',
       'Presentation Scheduled',
       'Qualified to Buy'
     ];
     if (!validStages.includes(dealData.stage)) {
-      throw new Error(`Invalid stage. Must be one of: ${validStages.join(', ')}`);
+      throw new Error(`Invalid stage. Must be one of: ${validStages.join('')}`);
     }
 
     // Validate priority
@@ -133,6 +134,7 @@ const DealRepository = require('../../repositories/deals/DealRepository');
         'appointment Scheduled',
         'Contract Sent',
         'Closed Won',
+        'Nagotiation',
         'Closed Lost ',
         'Decision Maker Bought In',
         'Presentation Scheduled',

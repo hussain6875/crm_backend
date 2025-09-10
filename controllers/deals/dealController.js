@@ -28,6 +28,7 @@ const getDealByID = async (req, res, next) => {
 };
 // POST /api/deals - Create new deal
 const createDeal = async (req, res, next) => {
+    console.log("Received body:", req.body);
   try {
     const result = await DealService.createDeal(req.body);
     res.status(201).json(result);
