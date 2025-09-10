@@ -13,7 +13,6 @@ const jwtHandler = async (req, res, next) => {
        
             if (!result || !result.userId) throw new Error('Invalid token');
             req.user = {userId:result.userId};
-            console.log("from jwtHandler before calling next()");
             next();
         } catch (error) {
             res.status(401).json({ message: 'Invalid token' });

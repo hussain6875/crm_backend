@@ -8,7 +8,12 @@ const errorHandler = require("./middleware/errorHandler");
 const activityRoutes = require("./routes/activitiesRoutes");
 const leadRoutes = require('./routes/leadRoutes');
 const cors = require("cors");
+const fileRoutes = require("./routes/fileRoutes");
 const app = express();
+
+// Import File model to ensure table is created
+require('./models/Files');
+
 app.use(express.json());
 
 const PORT = process.env.PORT || 8080;
@@ -37,6 +42,7 @@ app.use("/api/users",userRoutes);
 app.use("/tickets", ticketRoutes);
 app.use("/activities", activityRoutes);
 app.use('/api/leads', leadRoutes);
+app.use("/files", fileRoutes);
 
 app.use((req, res, next) => {
   const error = new Error("Route Not Found");

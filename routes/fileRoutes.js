@@ -1,6 +1,6 @@
 const express = require("express");
 const upload = require("../middleware/upload");
-const File = require("../models/File");
+const File = require("../models/Files");
 const fileRoutes = express.Router();
 const fileController = require("../controllers/fileController");
 const validateModuleId = require("../middleware/validateModuleId");
