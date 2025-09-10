@@ -7,6 +7,7 @@ const DealRepository = require('../../repositories/deals/DealRepository');
    const getAllDeals=async ()=> {
     try {
       const deals = await DealRepository.findAll();
+      console.log(deals.owner);
       return {
         success: true,
         data: deals,
@@ -63,15 +64,14 @@ const DealRepository = require('../../repositories/deals/DealRepository');
 
     // Validate stage
     const validStages = [
-      'appointment Scheduled',
-      'Contract Sent',
+      'Contact',
+      'Qualified Lead',
       'Closed Won',
       'Nagotiation',
       'Closed Lost ',
-      'Decision Maker Bought In',
-      'Presentation Scheduled',
-      'Qualified to Buy'
-    ];
+      'Proposal Sent',
+      'Negotiation'
+         ];
     if (!validStages.includes(dealData.stage)) {
       throw new Error(`Invalid stage. Must be one of: ${validStages.join('')}`);
     }
@@ -131,14 +131,12 @@ const DealRepository = require('../../repositories/deals/DealRepository');
 
     if (updateData.stage) {
       const validStages = [
-        'appointment Scheduled',
-        'Contract Sent',
+        'Contact',
+        'Qualified Lead',
+        'Proposal Sent',
+        'Negotiation',
         'Closed Won',
-        'Nagotiation',
-        'Closed Lost ',
-        'Decision Maker Bought In',
-        'Presentation Scheduled',
-        'Qualified to Buy'
+        'Closed Lost'
       ];
       if (!validStages.includes(updateData.stage)) {
         throw new Error(`Invalid stage. Must be one of: ${validStages.join(', ')}`);

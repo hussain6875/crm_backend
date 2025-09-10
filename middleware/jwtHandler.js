@@ -6,10 +6,13 @@ const jwtHandler = async (req, res, next) => {
     let token = req.headers['authorization'];
     if (token && token.startsWith('Bearer ')) {
         token = token.split(' ')[1];
+          if (!token) return res.status(401).json({ message: 'No token provided' });
+
         try {
             const result = verifyJwtToken(token);
+       
             if (!result || !result.userId) throw new Error('Invalid token');
-            req.userId = result.userId;
+            req.user = {userId:result.userId};
             next();
         } catch (error) {
             res.status(401).json({ message: 'Invalid token' });
